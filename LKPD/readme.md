@@ -1,2 +1,2 @@
-#easter egg emil kecil
+# Easter egg emil kecil
 ![emil kecil](image.jpg)
