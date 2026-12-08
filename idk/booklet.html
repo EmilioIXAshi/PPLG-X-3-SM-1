@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booklet OKE EMILIO</title>
+</head>
+<body>
+    <h1>BOOKLET LEVEL 1
+        <br>
+        <strong>Trian Emilio Izani</strong>
+    </h1>
+    <script>      
+    let jam, menit, waktu;
+    let nama, nis, rombel, laptop, jaminan, status, alasan;
+
+    jam = Number(prompt('Jam peminjaman: '));
+    menit = Number(prompt('Menit peminjaman: '));
+    nama = prompt('Nama: ');
+    nis = prompt('NIS: ');
+    rombel = prompt('Rombel: ');
+    laptop = prompt('Jenis laptop yang dipinjam: ');
+    jaminan = prompt('"Jaminan (kartu pelajar / BKP / tidak ada): ');
+    waktu = jam * 60 + menit;
+    if (waktu >= 480 && waktu <= 900) {
+        if (nama != "" && nis != 0 && rombel != "" && laptop != "") {
+            if (jaminan == "kartu pelajar" || jaminan == "Kartu Pelajar" || jaminan == "KARTU PELAJAR" || jaminan == "bkp" || jaminan == "BKP" || jaminan == "Bkp") {
+                status = "DISETUJUI";
+                alasan = "jaminan diterima";
+            } else {
+                status = "DITOLAK";
+                alasan = "tidak ada jaminan";
+            }
+        } else {
+            status = "BELUM BISA DIPROSES";la
+            alasan = "data belum lengkap";
+        }
+    } else {
+        status = "TIDAK BOLEH MEMINJAM";
+        alasan = "di luar jam 08.00-15.00";
+    }
+        alert("Status : " + status + " Alasan : " + alasan);
+    </script>
+    
+</body>
+</html>

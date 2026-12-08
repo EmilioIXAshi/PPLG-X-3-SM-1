@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=<device-width>, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // toko online 
+        let member = prompt("Masukan Jenis Member")
+        let totalbelanja = Number(prompt("Masukan Total Belanja"))
+        let diskon = 0
+        let metodepembayaran = prompt("Masukan Metode Pembayaran")
+        let admin = 0
+        //if-else
+        if (member === "GOLD"){
+            if (totalbelanja >= 300000){
+            diskon = 0.2;    
+            } else if (totalbelanja >= 200000){
+            diskon = 0.15
+            }  
+        }else if (member === "SILVER"){
+            diskon = 0.1;
+        }else if (member = "Reguler"){
+            diskon = 0.05;
+        }else {
+            diskon = 0.05;
+        }
+        let menghitungdiskon = totalbelanja - (totalbelanja * diskon);
+        
+        //metode pembayaran
+        switch (metodepembayaran){
+            case "E-wallet":
+                admin =1000;
+                break;
+            case "Transfer":    
+                admin =2500;
+                break;
+            case "Kredit":    
+                admin =5000;
+                break;
+            default:
+                admin = 0;    
+        }
+        let totalstrukpembayaran = menghitungdiskon + admin
+        alert("=====STRUK BELANJA PARANADA=====" + "\n" +
+            "Total Awal Belanja: " + totalbelanja + "\n" +
+            "Terkena Diskon: Rp." + (totalbelanja * diskon) + "\n" +
+            "Biaya Admin Adalah: Rp." + admin + "\n" +
+            "Total Pembayaran Akhir : " + totalstrukpembayaran + "\n"
+        )
+    </script>
+</body>
+</html>

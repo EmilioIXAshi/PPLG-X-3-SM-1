@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function diskonbos() {
+    let barang, harga, diskon, total;
+    barang = Number(window.prompt('Berapa jumlah barang anda?'));
+    if (barang == 3) {
+        harga = Number(window.prompt('Berapa total harga barang anda?'));
+        if (harga > 100000) {
+            window.alert("diskon 10%");
+            diskon = harga * 0.1;
+            total = harga - diskon;
+            window.alert("total harga anda: " + total);
+        } else {
+            window.alert("tidak dapat potongan");
+        }
+    } else {
+        window.alert("BARANG HARUS 3");
+    }
+}
+diskonbos();
+    </script>
+</body>
+</html>

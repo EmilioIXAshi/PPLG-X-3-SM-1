@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function banjir() {
+            air = Number(prompt('Berapa ketinggian air?'));
+            if (air <= 500.0) {
+                window.alert("Aman");
+            } else {
+                if (air >= 500.1 && air <= 600.0) {
+                    window.alert("Waspada");
+                } else {
+                    if (air >= 600.0 && air <= 650.0) {
+                        window.alert("Siaga 2");
+                    } else {
+                        if (air > 650) {
+                            window.alert("SIAGA 1!");
+                        } else {
+                            window.alert("???");
+                        }
+                    }
+                }
+            }
+        }banjir();
+    </script>
+</body>
+</html>

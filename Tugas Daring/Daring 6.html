@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daring 6</title>
+</head>
+<body>
+    <h1>Soal Daring No 6</h1>
+    <h2>Trian Emilio Izani</h2>
+    <p>Untuk melihat hasil JavaScript, buka console browser</p>
+    <script>
+    let rapot = 60;
+    let japres = 89;
+    let numerasi = 75;
+    let jurusan = 91;
+    let tahunkedua = true;
+    if (rapot >= 88) {
+        console.log("Lulus jalur rapot");
+        if (numerasi >= 75) {
+            if (jurusan >= 65) {
+                console.log("Selamat anda diterima di SMKS Wikrama Bogor");
+            } else {
+                console.log("gagal tes jurusan");
+                if (tahunkedua == true) {
+                    console.log("Silahkan coba lagi tahun depan");
+                } else {
+                    console.log("Tidak dapat coba lagi");
+                }
+            }
+        } else {
+            console.log("gagal numerasi");
+            if (tahunkedua == true) {
+                console.log("Silahkan coba lagi tahun depan");
+            } else {
+                console.log("Tidak dapat coba lagi");
+            }
+        }
+    } else {
+        console.log("Jalur Prestasi");
+        if (japres >= 75) {
+            if (numerasi >= 75) {
+                if (jurusan >= 65) {
+                    console.log("Selamat anda diterima di SMKS Wikrama Bogor");
+                } else {
+                    console.log("gagal tes jurusan");
+                    if (tahunkedua == true) {
+                        console.log("Silahkan coba lagi tahun depan");
+                    } else {
+                        console.log("Tidak dapat coba lagi");
+                    }
+                }
+            } else {
+                console.log("gagal numerasi");
+                if (tahunkedua == true) {
+                    console.log("Silahkan coba lagi tahun depan");
+                } else {
+                    console.log("Tidak dapat coba lagi");
+                }
+            }
+        } else {
+            console.log("Maaf anda tidak diterima");
+            if (tahunkedua == true) {
+                console.log("Silahkan coba lagi tahun depan");
+            } else {
+                console.log("Tidak dapat coba lagi");
+            }
+        }
+    }      
+    </script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="Peminjaman Laptop"/>
+        <attribute name="authors" value="Siswa PPLG"/>
+        <attribute name="about" value="Studi kasus nested if - peminjaman laptop PPLG"/>
+        <attribute name="saved" value="2026-10-30 02:57:32 PM"/>
+        <attribute name="created" value="U2lzd2EgUFBMRztQQzsyMDI2LTEwLTI1OzA5OjAwOjAwIEFNOzI4NDA="/>
+        <attribute name="edited" value="U2lzd2EgUFBMRztQQzsyMDI2LTEwLTI1OzA5OjA1OjAwIEFNOzE7Mjg0Mw=="/>
+        <attribute name="edited" value="ZW1pbGw7RU1JTEFKQTsyMDI2LTEwLTMwOzAyOjU3OjMyIFBNOzM7MjQxNw=="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="jam, menit, waktu" type="Integer" array="False" size=""/>
+            <declare name="nama, nis, rombel, laptop, jaminan, status, alasan" type="String" array="False" size=""/>
+            <output expression="&quot;Jam peminjaman (0-23): &quot;" newline="False"/>
+            <input variable="jam"/>
+            <output expression="&quot;Menit peminjaman (0-59): &quot;" newline="False"/>
+            <input variable="menit"/>
+            <if expression="menit = 0">
+                <then>
+                    <assign variable="status" expression="&quot;tidak valid&quot;"/>
+                    <assign variable="alasan" expression="&quot;menit tidak boleh 0&quot;"/>
+                </then>
+                <else>
+                    <output expression="&quot;Nama: &quot;" newline="False"/>
+                    <input variable="nama"/>
+                    <output expression="&quot;NIS: &quot;" newline="False"/>
+                    <input variable="nis"/>
+                    <output expression="&quot;Rombel: &quot;" newline="False"/>
+                    <input variable="rombel"/>
+                    <output expression="&quot;Jenis laptop yang dipinjam: &quot;" newline="False"/>
+                    <input variable="laptop"/>
+                    <output expression="&quot;Jaminan (kartu pelajar / BKP / tidak ada): &quot;" newline="False"/>
+                    <input variable="jaminan"/>
+                    <assign variable="waktu" expression="jam * 60 + menit"/>
+                    <if expression="waktu &gt;= 480 AND waktu &lt;= 900">
+                        <then>
+                            <if expression="nama != &quot;&quot; AND nis != &quot;&quot; AND rombel != &quot;&quot; AND laptop != &quot;&quot;">
+                                <then>
+                                    <if expression="jaminan = &quot;kartu pelajar&quot; OR jaminan = &quot;Kartu Pelajar&quot; OR jaminan = &quot;KARTU PELAJAR&quot; OR jaminan = &quot;bkp&quot; OR jaminan = &quot;BKP&quot; OR jaminan = &quot;Bkp&quot;">
+                                        <then>
+                                            <assign variable="status" expression="&quot;DISETUJUI&quot;"/>
+                                            <assign variable="alasan" expression="&quot;jaminan diterima&quot;"/>
+                                        </then>
+                                        <else>
+                                            <assign variable="status" expression="&quot;DITOLAK&quot;"/>
+                                            <assign variable="alasan" expression="&quot;tidak ada jaminan&quot;"/>
+                                        </else>
+                                    </if>
+                                </then>
+                                <else>
+                                    <assign variable="status" expression="&quot;BELUM BISA DIPROSES&quot;"/>
+                                    <assign variable="alasan" expression="&quot;data belum lengkap&quot;"/>
+                                </else>
+                            </if>
+                        </then>
+                        <else>
+                            <assign variable="status" expression="&quot;TIDAK BOLEH PINJAM&quot;"/>
+                            <assign variable="alasan" expression="&quot;di luar jam 08.00-15.00&quot;"/>
+                        </else>
+                    </if>
+                </else>
+            </if>
+            <output expression="&quot;Status : &quot; &amp; status" newline="True"/>
+            <output expression="&quot;Alasan : &quot; &amp; alasan" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>

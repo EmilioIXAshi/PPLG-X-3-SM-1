@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="LKPD41"/>
+        <attribute name="authors" value="emill"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-11-13 08:53:12 AM"/>
+        <attribute name="created" value="ZW1pbGw7RU1JTEFKQTsyMDI2LTExLTEzOzA4OjI3OjI0IEFNOzIyOTg="/>
+        <attribute name="edited" value="ZW1pbGw7RU1JTEFKQTsyMDI2LTExLTEzOzA4OjUzOjEyIEFNOzE7MjQwMg=="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="pai, mtk, dpk, nilai" type="Integer" array="False" size=""/>
+            <assign variable="pai" expression="70"/>
+            <assign variable="mtk" expression="82"/>
+            <assign variable="dpk" expression="77"/>
+            <assign variable="nilai" expression="(pai + mtk + dpk) / 3"/>
+            <if expression="nilai &gt;=80 AND nilai &lt;=100">
+                <then>
+                    <output expression="&quot;Grade A&quot;" newline="True"/>
+                </then>
+                <else>
+                    <if expression="nilai &gt;=75 AND nilai &lt;80">
+                        <then>
+                            <output expression="&quot;Grade B&quot;" newline="True"/>
+                        </then>
+                        <else>
+                            <if expression="nilai &gt;= 65 AND nilai &lt;75">
+                                <then>
+                                    <output expression="&quot;Grade C&quot;" newline="True"/>
+                                </then>
+                                <else>
+                                    <if expression="nilai &gt;=45 AND nilai &lt;45">
+                                        <then>
+                                            <output expression="&quot;Grade D&quot;" newline="True"/>
+                                        </then>
+                                        <else>
+                                            <if expression="nilai &gt;=0 AND nilai &lt;45">
+                                                <then>
+                                                    <output expression="&quot;Grade E&quot;" newline="True"/>
+                                                </then>
+                                                <else>
+                                                    <output expression="&quot;Grade K&quot;" newline="True"/>
+                                                </else>
+                                            </if>
+                                        </else>
+                                    </if>
+                                </else>
+                            </if>
+                        </else>
+                    </if>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>

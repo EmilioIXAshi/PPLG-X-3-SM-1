@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let kodefilm = prompt("Masukan Kode Film Yang Ingin Ditonton")
+        let harga = 0
+        let kodestudio = prompt("Masukan Studio Yang Ingin Ditonton")
+        let biayatambahan = 0
+        switch (kodefilm){
+            case "1":
+                harga = 35000
+                film = "Petualangan Singa"
+                break;
+            case "2":
+                harga = 40000
+                film = "Misteri Jakwan"
+                break;
+            case "3":
+                harga = 30000
+                film = "Pahlawan Barakuda"
+                break; 
+            case "4":
+                harga = 45000
+                film = "Dunia Fanta Lemon"
+                break;    
+            default:
+                harga = 0
+                film = "Film Tidak Tersedia"    
+        }
+        switch (kodestudio){
+            case "1":
+                studio = "Reguler"
+                biayatambahan = 0
+                break;
+            case "2":
+                studio = "Premium"
+                biayatambahan = 20000
+                break;
+            case "3":
+                studio = "VIP"
+                biayatambahan = 40000
+                break;    
+            default:
+                studio = "Studio Tidak Tersedia"    
+        }
+        if (member == "Gold && jumlahtiket > 5"){
+            diskon = 0.1;
+        }else {
+            diskon = 0;
+        }
+
+        
+    </script>
+</body>
+</html>

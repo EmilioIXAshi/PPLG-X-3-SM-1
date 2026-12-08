@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Hasil Belajar</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-top: 6px solid #7d2e76;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #7d2e72;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        input[type="text"], select, textarea, input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        textarea {
+            height: 80px;
+            resize: vertical;
+        }
+
+        button {
+            background-color: #7d2e70;
+            color: white;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background-color: #5e1b52;
+        }
+
+        .card {
+            border: 1px solid #e0e0e0;
+            border-left: 4px solid #7d2e7a;
+            padding: 15px;
+            margin-top: 15px;
+            background: #fff;
+            border-radius: 4px;
+        }
+
+        .badge {
+            background: #d21998;
+            color: white;
+            padding: 3px 8px;
+            font-size: 12px;
+            border-radius: 3px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 5px;
+        }
+
+        .meta-info {
+            font-size: 13px;
+            color: #555555;
+            margin: 5px 0;
+        }
+
+        /* CSS TABEL DATA SAMPAH */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background: white;
+        }
+
+        th {
+            background-color: #7d2e76;
+            color: white;
+            padding: 12px;
+            text-align: center;
+        }
+
+        td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f4f6f8;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Upload Hasil Belajar</h2>
+
+    <form id="formBelajar">
+
+        <div class="form-group">
+            <label>Nama Murid:</label>
+            <input type="text" id="nama"
+            placeholder="Masukkan nama lengkap" required>
+        </div>
+
+        <div class="form-group">
+            <label>Kelas:</label>
+            <input type="text" id="kelas"
+            placeholder="X PPLG 3" required>
+        </div>
+
+        <div class="form-group">
+            <label>Mata Pelajaran:</label>
+            <select id="mapel" required>
+                <option value="">-- Pilih Mata Pelajaran --</option>
+                <option value="PIPAS">PIPAS</option>
+                <option value="PP (Pancasila)">PP (Pancasila)</option>
+                <option value="Sejarah">Sejarah</option>
+                <option value="PASP (Agama)">PASP (Agama)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Judul Tugas / Ringkasan Materi:</label>
+            <input type="text" id="judul"
+            placeholder="Judul tugas terkait..." required>
+        </div>
+
+        <div class="form-group">
+            <label>Hasil Pemahaman / Catatan Belajar:</label>
+            <textarea id="catatan"
+            placeholder="Tuliskan pemahaman kamu tentang materi ini..."
+            required></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Unggah Berkas/Foto Hasil Karya:</label>
+            <input type="file" id="berkas">
+        </div>
+
+        <button type="button" onclick="tambahKarya()">
+            Simpan & Display Karya
+        </button>
+
+    </form>
+
+    <h3 style="margin-top: 35px; color: #7d2e55;
+    border-bottom: 2px solid #7d2e5d; padding-bottom: 5px;">
+        Daftar Hasil Belajar Siswa
+    </h3>
+
+    <div id="daftarKarya"></div>
+
+
+    <!-- TABEL DATA SAMPAH -->
+
+    <h3 style="margin-top: 35px; color: #7d2e55;
+    border-bottom: 2px solid #7d2e5d; padding-bottom: 5px;">
+        Tabel Data Sampah
+    </h3>
+
+    <table>
+        <tr>
+            <th>No</th>
+            <th>Jenis Sampah</th>
+            <th>Kategori</th>
+            <th>Jumlah</th>
+            <th>Keterangan</th>
+        </tr>
+
+        <tr>
+            <td>1</td>
+            <td>Botol Plastik</td>
+            <td>Anorganik</td>
+            <td>20</td>
+            <td>Dapat didaur ulang</td>
+        </tr>
+
+        <tr>
+            <td>2</td>
+            <td>Sisa Makanan</td>
+            <td>Organik</td>
+            <td>15</td>
+            <td>Dapat dijadikan kompos</td>
+        </tr>
+
+        <tr>
+            <td>3</td>
+            <td>Kertas</td>
+            <td>Anorganik</td>
+            <td>30</td>
+            <td>Dapat didaur ulang</td>
+        </tr>
+
+        <tr>
+            <td>4</td>
+            <td>Daun Kering</td>
+            <td>Organik</td>
+            <td>10</td>
+            <td>Dapat dijadikan kompos</td>
+        </tr>
+
+        <tr>
+            <td>5</td>
+            <td>Kaleng</td>
+            <td>Anorganik</td>
+            <td>8</td>
+            <td>Dapat didaur ulang</td>
+        </tr>
+    </table>
+
+</div>
+
+<script>
+
+    function tambahKarya() {
+
+        const nama = document.getElementById('nama').value;
+        const kelas = document.getElementById('kelas').value;
+        const mapel = document.getElementById('mapel').value;
+        const judul = document.getElementById('judul').value;
+        const catatan = document.getElementById('catatan').value;
+
+        // Validasi sederhana
+        if (!nama || !kelas || !mapel || !judul || !catatan) {
+            alert('Mohon lengkapi semua kolom form terlebih dahulu!');
+            return;
+        }
+
+        const daftarKarya = document.getElementById('daftarKarya');
+
+        // Membuat elemen kartu baru
+        const card = document.createElement('div');
+        card.className = 'card';
+
+        card.innerHTML = `
+            <span class="badge">${mapel}</span>
+            <h4 style="margin: 5px 0;">${judul}</h4>
+            <div class="meta-info">
+                Oleh: ${nama} | Kelas: ${kelas}
+            </div>
+            <p style="margin: 8px 0 0 0; color: #333;">
+                ${catatan}
+            </p>
+        `;
+
+        // Menambahkan kartu ke bagian atas daftar
+        daftarKarya.prepend(card);
+
+        // Mereset form
+        document.getElementById('formBelajar').reset();
+    }
+
+</script>
+
+</body>
+</html>
