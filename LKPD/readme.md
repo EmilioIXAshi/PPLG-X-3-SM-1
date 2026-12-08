@@ -1,4 +1,4 @@
 # Easter egg emil kecil
-## Jangan lupa like subscribe share
+## Jangan lupa like comment subscribe share
 ![emil kecil](image.jpg)
 
